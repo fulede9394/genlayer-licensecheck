@@ -23,5 +23,5 @@ Check 0 (facebook/react, MIT) resolves MATCH; check 1 (same repo, Apache-2.0) re
 ## Links
 
 - Contract (StudioNet explorer): https://explorer-studio.genlayer.com/address/0x8A5d5F18315cE58537FEA6172F52F47e492014D5
-- Demo: (Vercel link — fill in after deployment)
+- Demo: https://genlayer-licensecheck.vercel.app/
 - GitHub: https://github.com/fulede9394/genlayer-licensecheck

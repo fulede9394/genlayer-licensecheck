@@ -58,7 +58,7 @@ primary source; the API corroborates.
 - Contract: `0x8A5d5F18315cE58537FEA6172F52F47e492014D5`
 - Deploy tx: `0xf733ea38fbf20a0864b2e57fc98aedf70329d7c878420d7e6810e57343ec0796` (FINALIZED, 2026-12-07; fixed redeploy — first deploy 0xeed75aeA87336EC7Ba9edbcBFb0EAe1BD5A4C72C superseded)
 - Explorer: https://explorer-studio.genlayer.com/address/0x8A5d5F18315cE58537FEA6172F52F47e492014D5
-- Demo: (Vercel link — fill in after deployment)
+- Demo: https://genlayer-licensecheck.vercel.app/
 - Repository: https://github.com/fulede9394/genlayer-licensecheck
 
 ## Fee
