@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LicenseCheck — Is This Repo Really Under the License It Claims?</title>
+<meta name="description" content="An open-source license verification service on GenLayer: pin a repo and its claimed SPDX license, and validators check the claim against the repo's LICENSE file and GitHub's own license record.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div>
+        <div class="brand-name">LicenseCheck</div>
+        <div class="brand-sub">Open-source license verification on GenLayer</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="wallet-label" class="wallet-label">Not connected</span>
+      <button id="connect-btn" class="btn btn-primary">Connect wallet</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Is this repo really under that license?</h1>
+    <p class="hero-text">
+      A README can say MIT while the LICENSE file says something else, or a
+      repository can carry no license file at all — in which case the code
+      is not licensed to use. LicenseCheck makes the claim checkable: you
+      <strong>pin</strong> the repository and the claimed license on-chain,
+      before anyone looks it up. GenLayer validators then check the claim
+      against the repo's LICENSE file and GitHub's own license record.
+      The verdict and the evidence are stored on-chain, for anyone to
+      re-check.
+    </p>
+    <div class="stats" id="stats">
+      <div class="stat"><div class="stat-value" id="stat-checks">–</div><div class="stat-label">Checks submitted</div></div>
+      <div class="stat"><div class="stat-value" id="stat-fees">–</div><div class="stat-label">Fees collected (GEN)</div></div>
+      <div class="stat"><div class="stat-value">0.1 GEN</div><div class="stat-label">Flat fee per check</div></div>
+      <div class="stat"><div class="stat-value mono" id="stat-contract">–</div><div class="stat-label">Contract (StudioNet)</div></div>
+    </div>
+    <div id="status-line" class="status-line" role="status"></div>
+  </section>
+
+  <section class="card">
+    <h2>Submit a check</h2>
+    <p class="muted">Pin the repository and the license exactly as claimed. The 0.1 GEN fee is attached automatically —
+      it is what the verification costs, whether the pin turns out right or wrong.</p>
+    <label>Repository (owner/name) <input id="c-repo" type="text" placeholder="facebook/react"></label>
+    <label>Claimed license (SPDX id)
+      <input id="c-license" type="text" list="license-list" placeholder="MIT">
+      <datalist id="license-list">
+        <option value="MIT"></option>
+        <option value="Apache-2.0"></option>
+        <option value="GPL-2.0"></option>
+        <option value="GPL-3.0"></option>
+        <option value="LGPL-2.1"></option>
+        <option value="LGPL-3.0"></option>
+        <option value="AGPL-3.0"></option>
+        <option value="BSD-2-Clause"></option>
+        <option value="BSD-3-Clause"></option>
+        <option value="ISC"></option>
+        <option value="MPL-2.0"></option>
+        <option value="Unlicense"></option>
+        <option value="CC0-1.0"></option>
+        <option value="EPL-2.0"></option>
+        <option value="BSL-1.0"></option>
+        <option value="Artistic-2.0"></option>
+      </datalist>
+    </label>
+    <button id="submit-btn" class="btn btn-primary btn-block">Submit check · 0.1 GEN</button>
+    <button id="prefill-btn" class="btn btn-ghost btn-block">Prefill the known-good example (facebook/react, MIT)</button>
+    <p class="hint">Change the claim to Apache-2.0 on the same repo and the same check comes back MISMATCH —
+      the record is real, the pin is wrong.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Checks</h2><button id="refresh-btn" class="btn btn-ghost">Refresh</button></div>
+    <div id="checks" class="cards"><p class="muted">Loading from the contract…</p></div>
+  </section>
+
+  <section class="card how">
+    <h2>How the verdict works</h2>
+    <ol>
+      <li><strong>Commit first.</strong> The pin is stored on-chain before any lookup, so it cannot be adjusted after the record is seen.</li>
+      <li><strong>MATCH</strong> — a readable source confirms the claimed license, and no readable source states a different one.</li>
+      <li><strong>MISMATCH</strong> — a readable source states a different license than the one claimed.</li>
+      <li><strong>NOT_FOUND</strong> — the repository does not exist: its page, its license file and its API record all fail.</li>
+      <li><strong>INSUFFICIENT</strong> — the sources disagree, the license text matches no known template, or the repository exists but carries no license.</li>
+      <li>The LICENSE file is read raw and identified in code against the canonical license texts; GitHub's API record corroborates. An unreadable API answer is treated as no information, never as a contradiction.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <span>LicenseCheck — an Intelligent Contract product on GenLayer StudioNet.</span>
+    <span><a id="github-link" href="#" target="_blank" rel="noopener">GitHub</a> · <a id="explorer-link" href="#" target="_blank" rel="noopener">Contract explorer</a></span>
+  </div>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
