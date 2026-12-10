@@ -75,7 +75,7 @@ all verified fetchable before writing:
 - `facebook/react` + `Apache-2.0` → MISMATCH
 - nonexistent repo → NOT_FOUND
 - `sqlite/sqlite` + `MIT` → INSUFFICIENT (repo exists, no license)
-- `torvalds/linux` + `GPL-2.0` → MATCH (API-only: no LICENSE file)
+- `torvalds/linux` + `GPL-2.0` → INSUFFICIENT (no LICENSE file at root and GitHub's API asserts no license record; verified on two deployments)
 - `redis/redis` + `BSD-3-Clause` → INSUFFICIENT (custom tri-license)
 - Rejections: bad repo shape, unknown SPDX id, unpaid submit,
   unknown/double resolve; owner withdraw succeeds, non-owner fails.

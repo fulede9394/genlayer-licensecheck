@@ -10,14 +10,14 @@ LicenseCheck verifies open-source license claims. A README can say MIT while the
 
 ## Expected verification outcome (≤500 chars)
 
-Check 0 (facebook/react, MIT) resolves MATCH; check 1 (same repo, Apache-2.0) resolves MISMATCH; check 2 (nonexistent repo) resolves NOT_FOUND; check 3 (sqlite/sqlite, no license) resolves INSUFFICIENT; check 4 (torvalds/linux, GPL-2.0) resolves MATCH on the API record alone; check 5 (redis/redis, custom tri-license) resolves INSUFFICIENT. Bad repos, unknown SPDX ids and unpaid submissions are rejected; only the owner can withdraw fees.
+Check 0 (facebook/react, MIT) resolves MATCH; check 1 (same repo, Apache-2.0) resolves MISMATCH; check 2 (nonexistent repo) resolves NOT_FOUND; check 3 (sqlite/sqlite, no license) resolves INSUFFICIENT; check 4 (torvalds/linux, GPL-2.0) resolves INSUFFICIENT (GitHub's API asserts no license record for it); check 5 (redis/redis, custom tri-license) resolves INSUFFICIENT. Bad repos, unknown SPDX ids and unpaid submissions are rejected; only the owner can withdraw fees.
 
 ## How-to steps
 
 1. Open the live demo (Website link below). The checks load from the contract with no wallet connected.
 2. Read check 0 (facebook/react, MIT): MATCH — the LICENSE file and GitHub's API record both say MIT.
 3. Read check 1 (same repo, Apache-2.0): MISMATCH. Read check 2 (nonexistent repo): NOT_FOUND. Read check 3 (sqlite/sqlite): INSUFFICIENT — the repo exists but has no license.
-4. Read check 4 (torvalds/linux, GPL-2.0): MATCH on the API record alone — the kernel has no LICENSE file at its root. Read check 5 (redis/redis): INSUFFICIENT — a custom tri-license matches no template.
+4. Read check 4 (torvalds/linux, GPL-2.0): INSUFFICIENT — the kernel has no LICENSE file at its root and GitHub's API asserts no license record for it, so no readable source states GPL-2.0. Read check 5 (redis/redis): INSUFFICIENT — a custom tri-license matches no template.
 5. Or run your own cycle: connect a wallet, submit a check for any public repo and claimed SPDX license (0.1 GEN), then resolve it.
 
 ## Links
